@@ -1,0 +1,41 @@
+{
+  "name": "Demon Screech 180 BPM",
+  "bpm": 180,
+  "author": "NeonAngels",
+  "style": "Lead",
+  "comments": "Original industrial hardcore screech. Set host to 180 BPM. 1/8 synced formant and pitch movement. Start at C4 and low monitor volume.",
+  "macros": {"1": "Aggression", "2": "Movement", "3": "Brightness", "4": "Space"},
+  "parameters": {
+    "volume": "-14 dB", "polyphony": 1,
+    "osc_1_on": "on", "osc_1_transpose": 12, "osc_1_level": {"raw": 0.54},
+    "osc_1_unison_voices": 3, "osc_1_unison_detune": "9%", "osc_1_random_phase": "0%",
+    "osc_1_distortion_type": "Formant", "osc_1_distortion_amount": "33%",
+    "osc_1_destination": "FILTER 1",
+    "osc_2_on": "on", "osc_2_transpose": 0, "osc_2_level": {"raw": 0.23},
+    "osc_2_destination": "FILTER 1", "osc_2_random_phase": "0%",
+    "osc_3_on": "off", "sample_on": "off",
+    "filter_1_on": "on", "filter_1_model": "Dirty", "filter_1_style": "12dB",
+    "filter_1_cutoff": "2.3 kHz", "filter_1_resonance": "43%", "filter_1_drive": "5 dB",
+    "env_1_attack": "4 ms", "env_1_decay": "150 ms", "env_1_sustain": 0.74, "env_1_release": "95 ms",
+    "lfo_1_sync": "Tempo", "lfo_1_sync_type": "Trigger", "lfo_1_tempo": "1/8",
+    "distortion_on": "on", "distortion_type": "Hard Clip", "distortion_drive": "8 dB", "distortion_mix": 0.68,
+    "reverb_on": "on", "reverb_dry_wet": "7%", "reverb_decay_time": "0.65 s",
+    "reverb_pre_low_cutoff": "500 Hz",
+    "macro_control_1": 0.15, "macro_control_2": 0.15, "macro_control_3": 0.1, "macro_control_4": 0.0
+  },
+  "wavetables": {
+    "1": {"name": "Demon Vocal Harmonics", "frames": [{"harmonics": [1, 0.28, 0.75, 0.13, 0.62, 0.08, 0.38, 0.16, 0.19], "drive": 2.2}]},
+    "2": {"shape": "pulse", "width": 0.28}
+  },
+  "lfos": {"1": {"name": "Snarl", "points": [[0, 0.15], [0.12, 1], [0.42, 0.55], [0.72, 0.24], [1, 0.15]], "powers": [0, -0.5, 0.5, 0, 0]}},
+  "modulations": [
+    {"source": "lfo_1", "destination": "osc_1_distortion_amount", "amount": 0.30},
+    {"source": "lfo_1", "destination": "osc_1_tune", "amount": 0.34},
+    {"source": "lfo_1", "destination": "filter_1_cutoff", "amount": 0.11},
+    {"source": "macro_1", "destination": "distortion_drive", "amount": 0.18},
+    {"source": "macro_2", "destination": "osc_1_distortion_amount", "amount": 0.15},
+    {"source": "macro_2", "destination": "modulation_2_amount", "amount": 0.04},
+    {"source": "macro_3", "destination": "filter_1_cutoff", "amount": 0.15},
+    {"source": "macro_4", "destination": "reverb_dry_wet", "amount": 0.26}
+  ]
+}
